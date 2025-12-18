@@ -1,0 +1,37 @@
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background-color: var(--background-color);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.register-link {
+  float: right;
+  color: var(--primary-color);
+  transition: color 0.3s;
+}
+
+.register-link:hover {
+  color: var(--primary-hover);
+}
+
+.login-button {
+  margin-top: 20px;
+  height: 40px;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .login-card {
+    margin: 0 20px;
+  }
+}

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线教育平台</title>
+  <!-- 引入Ant Design CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/antd/5.12.0/reset.css">
+  <!-- 引入全局CSS变量 -->
+  <style>
+    :root {
+      /* 主色调 */
+      --primary-color: #409EFF;
+      --primary-hover: #66b1ff;
+      --primary-active: #3a8ee6;
+      /* 辅助色 */
+      --success-color: #67C23A;
+      --warning-color: #E6A23C;
+      --danger-color: #F56C6C;
+      /* 中性色 */
+      --text-primary: #303133;
+      --text-secondary: #606266;
+      --text-light: #909399;
+      --border-color: #E4E7ED;
+      --background-color: #F5F7FA;
+      --card-background: #FFFFFF;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+    }
+    
+    /* 导航栏样式 */
+    .header {
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 0 20px;
+    }
+    
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    
+    .nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .nav li {
+      margin: 0 15px;
+    }
+    
+    .nav a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+    
+    .nav a:hover {
+      color: var(--primary-color);
+      background-color: var(--background-color);
+    }
+    
+    .nav a.active {
+      color: var(--primary-color);
+      background-color: var(--background-color);
+    }
+    
+    /* 主内容区样式 */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* 首页样式 */
+    .home-page {
+      text-align: center;
+      padding: 60px 0;
+    }
+    
+    .hero {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 60px 20px;
+      border-radius: 8px;
+      margin-bottom: 40px;
+    }
+    
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: white;
+      color: var(--primary-color);
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .btn:hover {
+      background-color: var(--background-color);
+    }
+    
+    /* 课程列表样式 */
+    .courses-page {
+      text-align: center;
+    }
+    
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    .course-card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: left;
+    }
+    
+    .course-card h3 {
+      margin-top: 0;
+    }
+    
+    /* 登录和注册页面样式 */
+    .auth-page {
+      max-width: 400px;
+      margin: 60px auto;
+      background-color: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .auth-page h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .form-group button {
+      width: 100%;
+      padding: 10px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .form-group button:hover {
+      background-color: var(--primary-hover);
+    }
+    
+    /* 页脚样式 */
+    .footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <header class="header">
+    <nav class="nav">
+      <div>
+        <h1>在线教育平台</h1>
+      </div>
+      <ul>
+          <li><a href="/" class="nav-link active">首页</a></li>
+          <li><a href="/courses" class="nav-link">课程列表</a></li>
+          <li><a href="/login" class="nav-link">登录</a></li>
+          <li><a href="/register" class="nav-link">注册</a></li>
+          <li><a href="/profile" class="nav-link">个人中心</a></li>
+        </ul>
+    </nav>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="main">
+    <!-- 首页 -->
+    <div id="home" class="home-page">
+      <section class="hero">
+        <h2>欢迎来到在线教育平台</h2>
+        <p>学习改变未来，选择适合你的课程，开启学习之旅</p>
+        <a href="/courses" class="btn">浏览课程</a>
+      </section>
+      
+      <section>
+        <h3>热门课程</h3>
+        <div class="courses-grid">
+          <div class="course-card">
+            <h3>React从入门到精通</h3>
+            <p>全面学习React框架，从基础到高级，掌握React开发技能</p>
+            <p>张三 老师 | ¥99.9</p>
+          </div>
+          <div class="course-card">
+            <h3>TypeScript实战指南</h3>
+            <p>深入学习TypeScript，提高代码质量和开发效率</p>
+            <p>李四 老师 | ¥69.9</p>
+          </div>
+          <div class="course-card">
+            <h3>Node.js后端开发</h3>
+            <p>学习Node.js开发后端应用，掌握Express、MongoDB等技术</p>
+            <p>王五 老师 | ¥129.9</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 课程列表 -->
+    <div id="courses" class="courses-page" style="display: none;">
+      <h2>课程列表</h2>
+      <p>浏览我们的所有课程，找到适合你的学习内容</p>
+      
+      <div class="courses-grid">
+        <div class="course-card">
+          <h3>React从入门到精通</h3>
+          <p>全面学习React框架，从基础到高级，掌握React开发技能</p>
+          <p>张三 老师 | ¥99.9</p>
+          <div style="margin-top: 15px;">
+            <button class="btn" style="background-color: var(--primary-color); color: white;">添加课程</button>
+          </div>
+        </div>
+        <div class="course-card">
+          <h3>TypeScript实战指南</h3>
+          <p>深入学习TypeScript，提高代码质量和开发效率</p>
+          <p>李四 老师 | ¥69.9</p>
+          <div style="margin-top: 15px;">
+            <button class="btn" style="background-color: var(--primary-color); color: white;">添加课程</button>
+          </div>
+        </div>
+        <div class="course-card">
+          <h3>Node.js后端开发</h3>
+          <p>学习Node.js开发后端应用，掌握Express、MongoDB等技术</p>
+          <p>王五 老师 | ¥129.9</p>
+          <div style="margin-top: 15px;">
+            <button class="btn" style="background-color: var(--primary-color); color: white;">添加课程</button>
+          </div>
+        </div>
+        <div class="course-card">
+          <h3>前端性能优化</h3>
+          <p>学习前端性能优化技术，提高网站加载速度和用户体验</p>
+          <p>张三 老师 | ¥49.9</p>
+          <div style="margin-top: 15px;">
+            <button class="btn" style="background-color: var(--primary-color); color: white;">添加课程</button>
+          </div>
+        </div>
+        <div class="course-card">
+          <h3>Vue.js实战开发</h3>
+          <p>全面学习Vue.js框架，从基础到高级，掌握Vue开发技能</p>
+          <p>李四 老师 | ¥89.9</p>
+          <div style="margin-top: 15px;">
+            <button class="btn" style="background-color: var(--primary-color); color: white;">添加课程</button>
+          </div>
+        </div>
+        <div class="course-card">
+          <h3>数据库设计与优化</h3>
+          <p>学习数据库设计原则和优化技巧，提高数据库性能</p>
+          <p>王五 老师 | ¥79.9</p>
+          <div style="margin-top: 15px;">
+            <button class="btn" style="background-color: var(--primary-color); color: white;">添加课程</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 登录页面 -->
+    <div id="login" class="auth-page" style="display: none;">
+      <h2>用户登录</h2>
+      <form>
+        <div class="form-group">
+          <label for="login-username">用户名</label>
+          <input type="text" id="login-username" placeholder="请输入用户名">
+        </div>
+        <div class="form-group">
+          <label for="login-password">密码</label>
+          <input type="password" id="login-password" placeholder="请输入密码">
+        </div>
+        <div class="form-group">
+          <button type="submit">登录</button>
+        </div>
+      </form>
+      <p style="text-align: center; margin-top: 20px;">
+        还没有账号？<a href="/register">立即注册</a>
+      </p>
+    </div>
+
+    <!-- 注册页面 -->
+    <div id="register" class="auth-page" style="display: none;">
+      <h2>用户注册</h2>
+      <form>
+        <div class="form-group">
+          <label for="register-username">用户名</label>
+          <input type="text" id="register-username" placeholder="请输入用户名">
+        </div>
+        <div class="form-group">
+          <label for="register-email">邮箱</label>
+          <input type="email" id="register-email" placeholder="请输入邮箱">
+        </div>
+        <div class="form-group">
+          <label for="register-password">密码</label>
+          <input type="password" id="register-password" placeholder="请输入密码">
+        </div>
+        <div class="form-group">
+          <label>身份选择</label>
+          <div style="display: flex; gap: 20px; margin-top: 8px;">
+            <div>
+              <input type="radio" id="identity-student" name="identity" value="student" checked>
+              <label for="identity-student">学生</label>
+            </div>
+            <div>
+              <input type="radio" id="identity-teacher" name="identity" value="teacher">
+              <label for="identity-teacher">教师</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <button type="submit">注册</button>
+        </div>
+      </form>
+      <p style="text-align: center; margin-top: 20px;">
+        已有账号？<a href="/login">立即登录</a>
+      </p>
+    </div>
+    
+    <!-- 个人中心页面 -->
+    <div id="profile" class="profile-page" style="display: none;">
+      <h2>个人中心</h2>
+      
+      <!-- 用户基本信息 -->
+      <div class="profile-info" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); margin-bottom: 30px;">
+        <h3>基本信息</h3>
+        <div style="display: grid; grid-template-columns: 150px 1fr; gap: 15px; margin-top: 15px;">
+          <div><strong>用户名：</strong></div>
+          <div id="profile-username">未登录</div>
+          <div><strong>邮箱：</strong></div>
+          <div id="profile-email">未登录</div>
+          <div><strong>身份：</strong></div>
+          <div id="profile-identity">未登录</div>
+        </div>
+      </div>
+      
+      <!-- 学生课程列表 -->
+      <div id="student-courses" style="display: none;">
+        <h3>我的课程</h3>
+        <div class="courses-grid">
+          <div class="course-card">
+            <h4>React从入门到精通</h4>
+            <p>已学习：30%</p>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <button class="btn" style="background-color: var(--primary-color); color: white;">继续学习</button>
+              <button class="btn" style="background-color: var(--danger-color); color: white;">删除课程</button>
+            </div>
+          </div>
+          <div class="course-card">
+            <h4>TypeScript实战指南</h4>
+            <p>已学习：60%</p>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <button class="btn" style="background-color: var(--primary-color); color: white;">继续学习</button>
+              <button class="btn" style="background-color: var(--danger-color); color: white;">删除课程</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 教师课程列表 -->
+      <div id="teacher-courses" style="display: none;">
+        <h3>我的课程</h3>
+        <button class="btn" style="background-color: var(--primary-color); color: white; margin-bottom: 20px;">上传新课程</button>
+        <div class="courses-grid">
+          <div class="course-card">
+            <h4>React从入门到精通</h4>
+            <p>学生人数：120</p>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <button class="btn" style="background-color: var(--primary-color); color: white;">修改课程</button>
+              <button class="btn" style="background-color: var(--danger-color); color: white;">删除课程</button>
+            </div>
+          </div>
+          <div class="course-card">
+            <h4>前端性能优化</h4>
+            <p>学生人数：80</p>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <button class="btn" style="background-color: var(--primary-color); color: white;">修改课程</button>
+              <button class="btn" style="background-color: var(--danger-color); color: white;">删除课程</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 未登录提示 -->
+      <div id="profile-not-logged-in" style="background-color: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); text-align: center;">
+        <h3>请先登录</h3>
+        <p>您需要登录后才能查看个人中心内容</p>
+        <a href="/login" class="btn" style="background-color: var(--primary-color); color: white; margin-top: 20px;">立即登录</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>&copy; 2025 在线教育平台. All rights reserved.</p>
+  </footer>
+
+  <!-- 简单的路由处理 -->
+  <script>
+    // 获取当前路径
+    const path = window.location.pathname;
+    
+    // 显示对应页面
+    function showPage(pageId) {
+      // 隐藏所有页面
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('courses').style.display = 'none';
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('register').style.display = 'none';
+      document.getElementById('profile').style.display = 'none';
+      
+      // 显示指定页面
+      document.getElementById(pageId).style.display = 'block';
+      
+      // 更新导航链接状态
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+      });
+      document.querySelector(`a[href="${path}"]`).classList.add('active');
+      
+      // 如果是个人中心页面，更新内容
+      if (pageId === 'profile') {
+        updateProfilePage();
+      }
+    }
+    
+    // 登录状态管理
+    let userInfo = {
+      isLoggedIn: false,
+      username: '',
+      email: '',
+      identity: ''
+    };
+    
+    // 更新个人中心页面
+    function updateProfilePage() {
+      if (userInfo.isLoggedIn) {
+        // 显示用户信息
+        document.getElementById('profile-username').textContent = userInfo.username;
+        document.getElementById('profile-email').textContent = userInfo.email;
+        document.getElementById('profile-identity').textContent = userInfo.identity === 'student' ? '学生' : '教师';
+        
+        // 显示对应身份的课程列表
+        if (userInfo.identity === 'student') {
+          document.getElementById('student-courses').style.display = 'block';
+          document.getElementById('teacher-courses').style.display = 'none';
+        } else if (userInfo.identity === 'teacher') {
+          document.getElementById('student-courses').style.display = 'none';
+          document.getElementById('teacher-courses').style.display = 'block';
+        }
+        
+        // 隐藏未登录提示
+        document.getElementById('profile-not-logged-in').style.display = 'none';
+      } else {
+        // 显示未登录提示
+        document.getElementById('student-courses').style.display = 'none';
+        document.getElementById('teacher-courses').style.display = 'none';
+        document.getElementById('profile-not-logged-in').style.display = 'block';
+      }
+    }
+    
+    // 根据路径显示对应页面
+    if (path === '/courses') {
+      showPage('courses');
+    } else if (path === '/login') {
+      showPage('login');
+    } else if (path === '/register') {
+      showPage('register');
+    } else if (path === '/profile') {
+      showPage('profile');
+    } else {
+      showPage('home');
+    }
+    
+    // 处理导航链接点击
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const href = this.getAttribute('href');
+        window.history.pushState({}, '', href);
+        
+        // 更新页面
+        if (href === '/courses') {
+          showPage('courses');
+        } else if (href === '/login') {
+          showPage('login');
+        } else if (href === '/register') {
+          showPage('register');
+        } else if (href === '/profile') {
+          showPage('profile');
+        } else {
+          showPage('home');
+        }
+      });
+    });
+    
+    // 处理注册表单提交
+    const registerForm = document.querySelector('#register form');
+    if (registerForm) {
+      registerForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // 获取表单数据
+        const username = document.getElementById('register-username').value;
+        const email = document.getElementById('register-email').value;
+        const identity = document.querySelector('input[name="identity"]:checked').value;
+        
+        // 保存用户信息到localStorage（模拟）
+        localStorage.setItem('userInfo', JSON.stringify({
+          username: username,
+          email: email,
+          identity: identity
+        }));
+        
+        // 注册成功后跳转到登录页面
+        window.history.pushState({}, '', '/login');
+        showPage('login');
+      });
+    }
+    
+    // 处理登录表单提交
+    const loginForm = document.querySelector('#login form');
+    if (loginForm) {
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // 获取表单数据
+        const username = document.getElementById('login-username').value;
+        
+        // 从localStorage获取用户信息（模拟）
+        const savedUserInfo = localStorage.getItem('userInfo');
+        if (savedUserInfo) {
+          const parsedUserInfo = JSON.parse(savedUserInfo);
+          // 更新登录状态
+          userInfo = {
+            isLoggedIn: true,
+            username: parsedUserInfo.username,
+            email: parsedUserInfo.email,
+            identity: parsedUserInfo.identity
+          };
+        } else {
+          // 模拟登录
+          userInfo = {
+            isLoggedIn: true,
+            username: username,
+            email: `${username}@example.com`,
+            identity: 'student' // 默认学生身份
+          };
+        }
+        
+        // 登录成功后跳转到首页
+        window.history.pushState({}, '', '/');
+        showPage('home');
+      });
+    }
+  </script>
+</body>
+</html>
